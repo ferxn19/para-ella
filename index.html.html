@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita</title>
+    <style> 
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            font-family: 'Courier New', monospace;
+            transition: background 1.5s ease;
+        }
+        .container {
+            position: relative;
+            z-index: 20;
+            border: 1px solid #00FF00;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 15px #00FF00;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            transition: all 1.5s ease;
+        }
+        #login h1 {
+            color: #00FF00;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        input {
+            background-color: #000;
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            padding: 12px;
+            font-family: monospace;
+            text-align: center;
+            width: 80%;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        button {
+            background-color: #00FF00; 
+            color: black;             
+            border: none;           
+            padding: 12px 25px;                  
+            font-family: monospace;              
+            font-weight: bold;                 
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .modo-amor {
+            background-color: #ffdae0 !important;
+            background-image: radial-gradient(#ffdae0 20%, #ffb6c1 80%) !important;
+        }
+
+        .container-amor {
+            background: white !important;
+            border: 2px solid #ff4d6d !important;
+            box-shadow: 0 0 25px #ff4d6d !important;
+            border-radius: 20px;
+            color: #4a4a4a !important;
+        }
+
+        .btn-siguiente {
+            background-color: #ff4d6d !important;
+            color: white !important;
+            border-radius: 25px;
+        }
+        #canvas {
+            display: none;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+        }
+
+        #final-content {
+            display: none;
+            position: relative;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            text-align: center;
+        }
+
+        #message {
+            font-family: 'Arial', sans-serif;
+            font-size: 3rem;
+            color: #00d2ff;
+            text-shadow: 0 0 25px #00d2ff, 0 0 50px #0055ff;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 2s ease-in-out;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        #foto-fer {
+            width: 250px; 
+            border-radius: 20px;
+            border: 3px solid #00d2ff;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.6);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 2.5s ease-in-out;
+        }
+
+        .visible #message { opacity: 1; transform: scale(1); }
+        .visible #foto-fer { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body id="fondo">
+
+    <div id="main-card" class="container">
+        <div id="login">
+            <h1>SISTEMA DE SEGURIDAD</h1>
+            <p style="color: #00FF00;">[ INGRESE CONTRASEÑA ]</p>
+            <input type="password" id="password" placeholder="Clave de acceso">
+            <br>
+            <button onclick="verificar()">EJECUTAR</button>
+        </div>
+
+        <div id="contenido" style="display: none;">
+            <div style="font-size: 40px;">❤️</div>
+            <h1 style="color: #ff4d6d;">¡Hola, mi amor!</h1>
+            <p>Si lograste entrar aquí es porque conoces nuestra clave, pero lo que hay aquí adentro es algo que solo tú me haces sentir.</p>
+            <p>No tienes idea de lo feliz que me hace estar a tu lado. A veces me quedo mirándote cuando estás <strong>concentrada</strong> en algo y, de verdad, te ves tan linda que no puedo evitar sonreír solo. Incluso cuando estás <strong>distraída</strong>, me encanta observarte porque me recuerdas lo afortunado que soy de que seas tú.</p>
+            <p>Acompañarte a casa sigue siendo mi parte favorita del día. Caminar juntos y esos <strong>besos en el camino</strong> son los que me dan energía para todo. Me voy con una sonrisa enorme porque me haces sentir el chico más afortunado del mundo.</p>
+            <p><strong>Te amo con todo mi corazón.</strong></p>
+            <button class="btn-siguiente" onclick="iniciarAnimacion()">Siguiente</button>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+    <div id="final-content">
+        <div id="message">Te Amo mi aguacatito</div>
+        <img src="https://i.postimg.cc/jC1jg5q7/otia.jpg" alt="Fer" id="foto-fer">
+    </div>
+
+    <script>
+        function verificar() {
+            const clave = "252024";
+            const input = document.getElementById("password").value;
+            if (input === clave) {
+                document.getElementById("fondo").classList.add("modo-amor");
+                document.getElementById("main-card").classList.add("container-amor");
+                document.getElementById("login").style.display = "none";
+                document.getElementById("contenido").style.display = "block";
+            } else {
+                alert("ACCESO DENEGADO.");
+            }
+        }
+
+        function iniciarAnimacion() {
+            document.getElementById("main-card").style.display = "none";
+            document.getElementById("fondo").style.background = "#00050a";
+            document.getElementById("canvas").style.display = "block";
+            document.getElementById("final-content").style.display = "flex";
+            resize();
+            createParticles();
+            animate();
+        }
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('final-content');
+        let width, height, particles = [];
+        const particleCount = 2200; 
+        
+        const STATE_RANDOM = 0, STATE_FORMING = 1, STATE_3D = 2, STATE_ERASE = 3, STATE_FINAL = 4;
+        let currentState = STATE_RANDOM, stateTimer = 0, angle = 0;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function isInsideHeart(x, y) {
+            const nx = x / 180, ny = -y / 180; 
+            return Math.pow(nx * nx + ny * ny - 1, 3) - (nx * nx * ny * ny * ny) <= 0;
+        }
+
+        class Particle {
+            constructor() { this.init(); }
+            init() {
+                this.x = Math.random() * width; this.y = Math.random() * height;
+                this.destX = this.x; this.destY = this.y;
+                this.vx = (Math.random() - 0.5) * 2; this.vy = (Math.random() - 0.5) * 2;
+                this.speed = 0.03 + Math.random() * 0.05; this.friction = 0.91;
+                this.color = '#00d2ff'; this.size = Math.random() * 3 + 3.5;
+            }
+            update() {
+                if (currentState === STATE_FORMING || currentState === STATE_3D) {
+                    this.vx += (this.destX - this.x) * this.speed;
+                    this.vy += (this.destY - this.y) * this.speed;
+                    this.vx *= this.friction; this.vy *= this.friction;
+                } else if (currentState === STATE_ERASE) {
+                    this.vy -= 0.3 + Math.random() * 0.5; this.vx += (Math.random() - 0.5) * 2;
+                }
+                this.x += this.vx; this.y += this.vy;
+            }
+            draw() {
+                ctx.fillStyle = this.color; ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        }
+
+        function setHeartDestinations() {
+            particles.forEach((p, i) => {
+                if (i < 1800) { 
+                    let rx, ry, isIn = false;
+                    while (!isIn) {
+                        rx = (Math.random() - 0.5) * 550; ry = (Math.random() - 0.5) * 550;
+                        if (isInsideHeart(rx, ry)) isIn = true;
+                    }
+                    p.originX = rx; p.originY = ry; p.originZ = (Math.random() - 0.5) * 80;
+                    p.destX = p.originX + width / 2; p.destY = p.originY + height / 2;
+                } else {
+                    p.destX = Math.random() * width; p.destY = height * 0.88 + (Math.random() * 40);
+                    p.color = '#ffffff';
+                }
+            });
+        }
+
+        function rotateHeart3D() {
+            angle += 0.025; 
+            particles.forEach((p, i) => {
+                if (i < 1800) {
+                    const cosA = Math.cos(angle), sinA = Math.sin(angle);
+                    p.destX = (p.originX * cosA - p.originZ * sinA) + width / 2;
+                    p.destY = p.originY + height / 2;
+                }
+            });
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 5, 10, 0.3)';
+            ctx.fillRect(0, 0, width, height);
+            stateTimer++;
+            if (currentState === STATE_RANDOM && stateTimer > 50) {
+                currentState = STATE_FORMING; setHeartDestinations(); stateTimer = 0;
+            } else if (currentState === STATE_FORMING && stateTimer > 150) {
+                currentState = STATE_3D; stateTimer = 0;
+            } else if (currentState === STATE_3D) {
+                rotateHeart3D();
+                if (stateTimer > 350) { currentState = STATE_ERASE; stateTimer = 0; }
+            } else if (currentState === STATE_ERASE && stateTimer > 80) {
+                currentState = STATE_FINAL; container.classList.add('visible');
+            }
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
